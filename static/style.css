@@ -1,0 +1,65 @@
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 720px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    background: #f5f7fa;
+    color: #1f2933;
+}
+h1 { margin-bottom: 1.5rem; }
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.card h2 { margin-top: 0; font-size: 1.1rem; }
+label { display: block; margin: .25rem 0; }
+input { width: 8rem; padding: .2rem .3rem; }
+button {
+    padding: .35rem .8rem;
+    border: none;
+    border-radius: 6px;
+    background: #5b96de;
+    color: #fff;
+    cursor: pointer;
+}
+button:hover { background: #3d7cc9; }
+#thresholds-result, #targets-result { min-height: 1.2rem; }
+
+[hidden] { display: none !important; }
+
+#loads li { margin: .3rem 0; }
+#loads .load-state {
+    display: inline-block;
+    min-width: 3.5rem;
+    padding: .1rem .4rem;
+    border-radius: 4px;
+    background: #c6c8cc;
+    color: #4b5563;
+    font-size: .85rem;
+    text-align: center;
+}
+#loads .load-state.on {
+    background: #57cf81;
+    color: #fff;
+    font-weight: 600;
+}
+
+.load-btn {
+    margin-left: .5rem;
+    padding: .2rem .6rem;
+    font-size: .85rem;
+    background: #dbeafe;
+    color: #1e3a8a;
+    border: 1px solid #93c5fd;
+}
+.load-btn:hover { background: #bfdbfe; }
+
+#targets-block label { margin: .25rem 0; }
+#targets-block input { width: 8rem; }
+
+/* ===== ЧАСТЬ СТУДЕНТА: НАЧАЛО ===== */
+
+/* ===== ЧАСТЬ СТУДЕНТА: КОНЕЦ ===== */

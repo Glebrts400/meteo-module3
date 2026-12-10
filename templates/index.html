@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Метеостанция</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Метеостанция</h1>
+
+    <section class="card">
+        <h2>Текущие показания</h2>
+        <p>Температура: <span id="temp">—</span> °C</p>
+        <p>Влажность: <span id="hum">—</span> %</p>
+    </section>
+
+    <section class="card">
+        <h2>Имитаторы нагрузок</h2>
+        <ul id="loads">
+            <li>
+                Кондиционер:
+                <span class="load-state" id="load-conditioner">—</span>
+                <button class="load-btn" data-load="conditioner">ВКЛ/ВЫКЛ</button>
+            </li>
+            <li>
+                Обогреватель:
+                <span class="load-state" id="load-heater">—</span>
+                <button class="load-btn" data-load="heater">ВКЛ/ВЫКЛ</button>
+            </li>
+            <li>
+                Увлажнитель:
+                <span class="load-state" id="load-humidifier">—</span>
+                <button class="load-btn" data-load="humidifier">ВКЛ/ВЫКЛ</button>
+            </li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Режим</h2>
+        <p>Текущий режим: <strong id="mode">—</strong></p>
+        <button id="toggle-mode">Переключить ручной/авто</button>
+    </section>
+
+    <section class="card" id="thresholds-block">
+        <h2>Пороги</h2>
+        <form id="thresholds-form">
+            <label>Tmin (°C): <input type="number" id="tmin" step="0.1" required></label>
+            <label>Tmax (°C): <input type="number" id="tmax" step="0.1" required></label>
+            <label>Hmin (%): <input type="number" id="hmin" step="0.1" required></label>
+            <label>Hmax (%): <input type="number" id="hmax" step="0.1" required></label>
+            <button type="submit">Применить</button>
+        </form>
+        <p id="thresholds-result"></p>
+    </section>
+
+    <section class="card" id="targets-block">
+        <h2>Целевые значения (авто)</h2>
+        <form id="targets-form">
+            <label>Целевая T (°C): <input type="number" id="target-t" step="0.1"></label>
+            <label>Целевая H (%): <input type="number" id="target-h" step="0.1"></label>
+            <button type="submit">Применить</button>
+        </form>
+        <p id="targets-result"></p>
+    </section>
+
+    <!-- ===== ЧАСТЬ СТУДЕНТА: НАЧАЛО ===== -->
+    <section class="card" id="training-block">
+        <h2>Обучение модели</h2>
+        
+    </section>
+    <!-- ===== ЧАСТЬ СТУДЕНТА: КОНЕЦ ===== -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
