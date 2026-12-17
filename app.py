@@ -122,6 +122,7 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/api/training_logs", methods=["GET"])
 @app.route("/api/logs", methods=["GET"])
 def get_logs():
     conn = get_db()

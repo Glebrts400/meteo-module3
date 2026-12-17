@@ -186,7 +186,7 @@ function renderLogs(rows) {
 
 async function loadLogs() {
     try {
-        const rows = await fetchJSON('/api/logs');
+        const rows = await fetchJSON('/api/training_logs');
         renderLogs(rows);
     } catch (err) {
         setStatus('Не удалось загрузить журнал: ' + err.message, 'error');
