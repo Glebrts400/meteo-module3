@@ -61,5 +61,49 @@ button:hover { background: #3d7cc9; }
 #targets-block input { width: 8rem; }
 
 /* ===== ЧАСТЬ СТУДЕНТА: НАЧАЛО ===== */
-
+.training-controls {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-bottom: .5rem;
+}
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+.btn-secondary {
+    background: #e5e7eb;
+    color: #1f2933;
+}
+.btn-secondary:hover {
+    background: #d1d5db;
+}
+.train-status {
+    min-height: 1.3rem;
+    margin: .4rem 0 .75rem;
+    font-size: .92rem;
+}
+.train-status.ok { color: #15803d; font-weight: 600; }
+.train-status.error { color: #b91c1c; font-weight: 600; }
+.train-status.pending { color: #1d4ed8; }
+.table-wrap {
+    overflow-x: auto;
+}
+#logs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+}
+#logs-table th,
+#logs-table td {
+    border: 1px solid #d9e2ec;
+    padding: .35rem .5rem;
+    text-align: left;
+}
+#logs-table th {
+    background: #f0f4f8;
+    font-weight: 600;
+}
+#logs-table td.status-ok { color: #15803d; font-weight: 600; }
+#logs-table td.status-err { color: #b91c1c; font-weight: 600; }
 /* ===== ЧАСТЬ СТУДЕНТА: КОНЕЦ ===== */

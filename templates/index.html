@@ -64,9 +64,21 @@
     </section>
 
     <!-- ===== ЧАСТЬ СТУДЕНТА: НАЧАЛО ===== -->
-    <section class="card" id="training-block">
+<section class="card" id="training-block">
         <h2>Обучение модели</h2>
-        
+        <div class="training-controls">
+            <button id="train-btn" type="button">Дообучить модель</button>
+            <button id="train-error-btn" type="button" class="btn-secondary">Проверить ошибку</button>
+        </div>
+        <p id="train-status" class="train-status" aria-live="polite"></p>
+        <div class="table-wrap">
+            <table id="logs-table">
+                <thead id="logs-thead"></thead>
+                <tbody id="logs-tbody">
+                    <tr><td>Загрузка журнала...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </section>
     <!-- ===== ЧАСТЬ СТУДЕНТА: КОНЕЦ ===== -->
 

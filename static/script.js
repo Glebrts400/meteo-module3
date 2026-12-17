@@ -135,7 +135,91 @@ document.getElementById('targets-form').addEventListener('submit', async (e) => 
 });
 
 // ===== ЧАСТЬ СТУДЕНТА: НАЧАЛО =====
+const trainBtn = document.getElementById('train-btn');
+const trainErrorBtn = document.getElementById('train-error-btn');
+const trainStatus = document.getElementById('train-status');
+const logsThead = document.getElementById('logs-thead');
+const logsTbody = document.getElementById('logs-tbody');
 
+function setStatus(text, kind) {
+    trainStatus.textContent = text;
+    trainStatus.className = 'train-status' + (kind ? ' ' + kind : '');
+}
+
+function renderLogs(rows) {
+    logsThead.innerHTML = '';
+    logsTbody.innerHTML = '';
+
+    if (!Array.isArray(rows) || rows.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.textContent = 'Записей в журнале пока нет';
+        tr.appendChild(td);
+        logsTbody.appendChild(tr);
+        return;
+    }
+
+    const cols = Object.keys(rows[0]);
+    const headRow = document.createElement('tr');
+    cols.forEach(col => {
+        const th = document.createElement('th');
+        th.textContent = col;
+        headRow.appendChild(th);
+    });
+    logsThead.appendChild(headRow);
+
+    rows.forEach(row => {
+        const tr = document.createElement('tr');
+        cols.forEach(col => {
+            const td = document.createElement('td');
+            const val = row[col];
+            td.textContent = val == null ? '—' : String(val);
+            if (col.toLowerCase().includes('status') && val != null) {
+                const text = String(val).toLowerCase();
+                td.classList.add(text.startsWith('error') ? 'status-err' : 'status-ok');
+            }
+            tr.appendChild(td);
+        });
+        logsTbody.appendChild(tr);
+    });
+}
+
+async function loadLogs() {
+    try {
+        const rows = await fetchJSON('/api/logs');
+        renderLogs(rows);
+    } catch (err) {
+        setStatus('Не удалось загрузить журнал: ' + err.message, 'error');
+    }
+}
+
+async function runTraining(simulateError = false) {
+    trainBtn.disabled = true;
+    trainErrorBtn.disabled = true;
+    setStatus('Идёт дообучение модели...', 'pending');
+    try {
+        const d = await fetchJSON('/api/train', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ simulate_error: simulateError })
+        });
+        setStatus(
+            `Готово: версия ${d.version}, добавлено ${d.added_rows} строк (всего ${d.total_rows}), inertia=${d.inertia}, silhouette=${d.silhouette}`,
+            'ok'
+        );
+    } catch (err) {
+        setStatus('Ошибка обучения: ' + err.message, 'error');
+    } finally {
+        await loadLogs();
+        trainBtn.disabled = false;
+        trainErrorBtn.disabled = false;
+    }
+}
+
+trainBtn.addEventListener('click', () => runTraining(false));
+trainErrorBtn.addEventListener('click', () => runTraining(true));
+
+loadLogs();
 // ===== ЧАСТЬ СТУДЕНТА: КОНЕЦ =====
 
 loadClimate();
